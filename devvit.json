@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modguardgarg",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open ModGuard Dashboard",
+        "description": "View and manage user warnings",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "⚠️ Warn User",
+        "description": "Issue a warning to the post author",
+        "location": "post",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/warn-from-post"
+      },
+      {
+        "label": "⚠️ Warn User",
+        "description": "Issue a warning to the comment author",
+        "location": "comment",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/warn-from-comment"
+      },
+      {
+        "label": "📋 View User Warnings",
+        "description": "See warning history for this user",
+        "location": "post",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/view-warnings-post"
+      },
+      {
+        "label": "📋 View User Warnings",
+        "description": "See warning history for this user",
+        "location": "comment",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/view-warnings-comment"
+      }
+    ]
+  },
+  "forms": {
+    "warnUser": "/internal/form/warn-submit",
+    "modguardSettings": "/internal/form/settings-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "modguardgarg_dev"
+  }
+}
